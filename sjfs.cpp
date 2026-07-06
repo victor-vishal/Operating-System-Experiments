@@ -1,0 +1,73 @@
+#include<iostream>
+using namespace std;
+
+int Sort(int at[], int id[], int bt[],  int n){
+    for(int i=0; i<n-1; i++){
+        for(int j=0; j<n-1-i; j++){
+        if (at[j+1]<at[j]){
+            int temp = at[j];
+            at[j] = at[j+1];    
+            at[j+1] = temp;
+
+            temp = id[j];
+            id[j] = id[j+1];
+            id[j+1] = temp;
+
+            temp = bt[j];
+            bt[j] = bt[j+1];
+            bt[j+1] = temp;
+            
+        }
+        }
+    }
+}
+
+int main(){
+    int n, i;
+    cout<<"Enter number of Process : ";
+    cin>>n;
+
+    int bt[n], at[n], wt[n], tat[n], ct[n], id[n];
+    cout<<"\n\nEnter Process BURST TIME & ARRIVAL TIME :\n";
+    
+    for(i=0; i<n; i++){
+        id[i]=i+1;
+        cout<<"P"<<id[i]<<" : ";
+        cin>>bt[i];
+        cin>>at[i];
+    }
+    
+    cout<<"\nGiven Data:";
+    cout<<"\nProcess\t\tBurst Time\t\tArrival Time\n";
+    for(i=0; i<n; i++){
+        cout<<"P"<<id[i]<<"\t\t\t"<<bt[i]<<"\t\t\t"<<at[i]<<endl;
+    }
+
+    //sorting array using arrival time
+    Sort(at, id, bt, n);
+
+    cout<<"\n\nPOST SORTING";
+    cout<<"\nProcess\t\tBurst Time\t\tArrival Time\n";
+    for(i=0; i<n; i++){
+        cout<<"P"<<id[i]<<"\t\t\t"<<bt[i]<<"\t\t\t"<<at[i]<<endl;
+    }
+
+    //Implementing SJF Scheduling Algorithm
+    //in sjf we first sort arrays based on arrival time
+    //then we check for the process with the least burst time among the processes that have arrived
+    //we execute that process and then we check for the next process with the least burst time
+    //we repeat this process until all processes are executed
+    
+    int crt = 0;
+    for(int i = 0; i<n; i++){
+        if (crt<at[i]){
+            crt=at[i];
+        }
+
+        crt += bt[i];
+        ct[i] = crt;
+        tat[i] = ct[i] - at[i];
+        wt[i] = tat[i] - bt[i];
+    }
+
+}
